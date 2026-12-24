@@ -1,0 +1,255 @@
+{
+  "protocol": {
+    "in_sample": [
+      "2026-11-10",
+      "2026-12-07",
+      20
+    ],
+    "out_of_sample": [
+      "2026-12-08",
+      "2026-12-21",
+      10
+    ],
+    "selection": "max in-sample daily Sharpe among configurations with >= 40 trades",
+    "grid": {
+      "signal_sets": [
+        "quadratic_w3",
+        "quadratic_w5",
+        "quadratic_w10",
+        "piecewise_w3",
+        "piecewise_w5",
+        "piecewise_w10"
+      ],
+      "z_entry": [
+        2.5,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "z_exit": [
+        0.0,
+        0.5
+      ],
+      "max_hold_min": [
+        5,
+        10,
+        20
+      ],
+      "direction": [
+        "both",
+        "long",
+        "short"
+      ],
+      "min_edge_ntd": [
+        0.0,
+        500.0
+      ]
+    },
+    "n_configurations": 864,
+    "capital_twd": 1000000.0,
+    "sharpe_annualisation": "daily P&L, sqrt(252)"
+  },
+  "config": {
+    "model": "quadratic",
+    "window": 3,
+    "z_entry": 5.0,
+    "z_exit": 0.5,
+    "z_stop": 8.0,
+    "max_hold_min": 20,
+    "max_loss_ntd": 3000.0,
+    "band": 0.03,
+    "min_premium": 5.0,
+    "min_bar_volume": 2.0,
+    "max_positions": 5,
+    "max_new_per_min": 2,
+    "cooldown_min": 2,
+    "skip_open_min": 5,
+    "flat_before_close_min": 5,
+    "direction": "short",
+    "min_edge_ntd": 500,
+    "hedge": true,
+    "hedge_delta": "mv",
+    "mv": {
+      "call": {
+        "a": -0.30521678958970244,
+        "b": 0.6443966329487739,
+        "c": -0.8471235335034832
+      },
+      "put": {
+        "a": -0.08941571664985039,
+        "b": 0.1771577264858351,
+        "c": -0.04058360552436331
+      }
+    },
+    "hedge_band": 1.0,
+    "execution": "marketable",
+    "fill_timeout_min": 1,
+    "rate": 0.017,
+    "option_costs": {
+      "fee_per_contract": 14.0,
+      "tax_rate": 0.001,
+      "half_spread_ticks": 0.5,
+      "slippage_ticks": 0.5
+    },
+    "hedge_costs": {
+      "multiplier": 10.0,
+      "fee_per_contract": 5.0,
+      "tax_rate": 2e-05,
+      "slippage_ticks": 0.5,
+      "tick": 1.0
+    }
+  },
+  "mv_delta": {
+    "coefficients": {
+      "call": {
+        "a": -0.30521678958970244,
+        "b": 0.6443966329487739,
+        "c": -0.8471235335034832
+      },
+      "put": {
+        "a": -0.08941571664985039,
+        "b": 0.1771577264858351,
+        "c": -0.04058360552436331
+      }
+    },
+    "n_changes_is": 405646,
+    "hedge_error_variance_reduction": {
+      "is": {
+        "all": 0.04805763969110932,
+        "calls": 0.08560498955679996,
+        "puts": 0.0008811761626665859
+      },
+      "oos": {
+        "all": 0.03944442866077125,
+        "calls": 0.09344341157383351,
+        "puts": 0.0006331184564372094
+      }
+    }
+  },
+  "is_vs_oos_across_configurations": {
+    "configs_with_min_trades": 864,
+    "spearman_is_vs_oos_sharpe": 0.6365226290384562,
+    "top_decile_is": {
+      "n": 86,
+      "share_profitable_oos": 0.09302325581395349,
+      "median_oos_sharpe": -5.4204
+    },
+    "all": {
+      "share_profitable_oos": 0.07407407407407407,
+      "median_oos_sharpe": -8.206805
+    }
+  },
+  "in_sample": {
+    "n_days": 20,
+    "total_pnl": 19879.953599999993,
+    "total_return": 0.019879953599999993,
+    "ann_return": 0.2504874153599999,
+    "ann_vol": 0.08185897942905959,
+    "sharpe": 3.0599870302203884,
+    "sortino": 6.395769537904781,
+    "hit_rate_days": 0.45,
+    "psr_vs_0": 0.8184370434507123,
+    "sharpe_ci95": [
+      -4.556361228475126,
+      9.474423941468695
+    ],
+    "max_drawdown": -6985.473600000027,
+    "max_drawdown_pct": -0.006875459424625001,
+    "deflated_sharpe": 1.685634785372596e-07,
+    "n_trials": 864,
+    "n_trades": 61,
+    "win_rate": 0.5409836065573771,
+    "avg_win": 2332.9242666666664,
+    "avg_loss": -2039.5195428571428,
+    "profit_factor": 1.348120392051999,
+    "expectancy": 325.9008786885246,
+    "t_stat_trades": 0.6356178602832352,
+    "avg_hold_min": 14.19672131147541,
+    "max_drawdown_intraday": -21035.00760000001,
+    "max_drawdown_intraday_pct": -0.020566653700720222,
+    "option_pnl": 26600.0,
+    "hedge_pnl": 1490.0,
+    "costs": 8210.046399999997,
+    "trades_per_day": 3.05,
+    "exit_reasons": {
+      "reverted": 36,
+      "time_stop": 12,
+      "loss_stop": 8,
+      "z_stop": 3,
+      "session_end": 2
+    }
+  },
+  "out_of_sample": {
+    "n_days": 10,
+    "total_pnl": 560.0017999999998,
+    "total_return": 0.0005600017999999998,
+    "ann_return": 0.014112045359999985,
+    "ann_vol": 0.051815400855023105,
+    "sharpe": 0.27235233399978476,
+    "sortino": 0.49610519372399386,
+    "hit_rate_days": 0.3,
+    "psr_vs_0": 0.5207137342611934,
+    "sharpe_ci95": [
+      -13.527835327680117,
+      8.94015744962914
+    ],
+    "max_drawdown": -9264.391999999993,
+    "max_drawdown_pct": -0.009246549174468299,
+    "n_trades": 14,
+    "win_rate": 0.5,
+    "avg_win": 1587.2961428571427,
+    "avg_loss": -1507.2958857142855,
+    "profit_factor": 1.0530753503018726,
+    "expectancy": 40.000128571428604,
+    "t_stat_trades": 0.06687752359028157,
+    "avg_hold_min": 17.714285714285715,
+    "max_drawdown_intraday": -10837.763500000117,
+    "max_drawdown_intraday_pct": -0.010813175676102491,
+    "option_pnl": 8700.0,
+    "hedge_pnl": -6640.0,
+    "costs": 1499.9982,
+    "trades_per_day": 1.4,
+    "exit_reasons": {
+      "reverted": 12,
+      "time_stop": 2
+    }
+  },
+  "full_period": {
+    "n_days": 30,
+    "total_pnl": 20439.9554,
+    "total_return": 0.020439955399999998,
+    "ann_return": 0.1716956253599999,
+    "ann_vol": 0.07262530424481062,
+    "sharpe": 2.364129515812229,
+    "sortino": 4.776158118473808,
+    "hit_rate_days": 0.4,
+    "psr_vs_0": 0.8061077526894387,
+    "sharpe_ci95": [
+      -4.063982139866915,
+      7.391749737051421
+    ],
+    "max_drawdown": -12342.334000000032,
+    "max_drawdown_pct": -0.012042622396929919,
+    "n_trades": 75,
+    "win_rate": 0.5333333333333333,
+    "avg_win": 2202.4393450000002,
+    "avg_loss": -1933.0748114285711,
+    "profit_factor": 1.30210870384406,
+    "expectancy": 272.53273866666666,
+    "t_stat_trades": 0.6331705841312437,
+    "avg_hold_min": 14.853333333333333,
+    "max_drawdown_intraday": -21035.00760000001,
+    "max_drawdown_intraday_pct": -0.020566653700720222,
+    "option_pnl": 35300.0,
+    "hedge_pnl": -5150.0,
+    "costs": 9710.044600000001,
+    "trades_per_day": 2.5,
+    "exit_reasons": {
+      "reverted": 48,
+      "time_stop": 14,
+      "loss_stop": 8,
+      "z_stop": 3,
+      "session_end": 2
+    }
+  }
+}

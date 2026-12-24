@@ -197,7 +197,7 @@ The NYSE session (22:30–05:00 Taipei time in winter) falls inside TAIFEX's nig
 - **Spread:** $s_t = \ln \text{CDF}_t - \ln(P_{ADR,t}\,\text{FX}_t / 5)$ averages −617 bp (ADR premium plus futures basis), with one-minute changes of 8.4 bp (sd).
 - **Rules tested:** a weighted-moving-average z-score of the spread (window 30 / 60 / 120 minutes), traded both as mean reversion and as momentum, one CDF contract against equal-notional ADRs: 96 configurations, chronological split 13 / 6 sessions.
 - **Costs:** CDF trades in 1-TWD ticks (≈ 4.5 bp, verified on the tick data), with a NT$7 fee and 0.002% tax; the ADR leg pays 1 bp half-spread plus US$0.0035 per ADR. A round trip costs about **NT$3,140**, ≈ 7 bp of a NT$4.4 M notional.
-- **Result:** median gross P&L per mean-reversion trade is +NT$1,222 in-sample and **−NT$355 out-of-sample**. Momentum is the mirror image. No configuration is profitable after costs in both samples.
+- **Result:** median gross P&L per mean-reversion trade is +NT$1,238 in-sample and **−NT$355 out-of-sample**. Momentum is the mirror image. No configuration is profitable after costs in both samples.
 
 <p align="center"><img src="reports/figures/xm_intraday_session.png" width="90%"></p>
 

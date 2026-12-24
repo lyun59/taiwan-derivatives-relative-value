@@ -132,6 +132,9 @@ def backtest_spread(panel: pd.DataFrame, cfg: SpreadConfig, sessions=None) -> di
         cdf_open, cdf_last = d["cdf_open"].to_numpy(float), d["cdf_last"].to_numpy(float)
         adr_open, adr_close = d["adr_open"].to_numpy(float), d["adr_close"].to_numpy(float)
         fx, age, to_end = d["fx"].to_numpy(float), d["cdf_age_min"].to_numpy(float), d["min_to_end"].to_numpy(float)
+        # Exits are valued at the session's last FX quote: a gap in the FX feed must not make
+        # a trade's P&L NaN. FX only converts the ADR leg's USD P&L, so staleness is immaterial.
+        fx_mark = d["fx"].ffill().to_numpy(float)
         ts = d["ts_utc"].to_numpy()
         n = len(d)
         pos = None
@@ -175,10 +178,10 @@ def backtest_spread(panel: pd.DataFrame, cfg: SpreadConfig, sessions=None) -> di
             while j < n and not math.isfinite(cdf_open[j]):
                 j += 1
             if j < n:
-                cdf_ref, adr_ref, fx_x = cdf_open[j], adr_open[j], fx[j]
+                cdf_ref, adr_ref, fx_x = cdf_open[j], adr_open[j], fx_mark[j]
             else:  # no further CDF print this session: last price, last ADR close
                 j = n - 1
-                cdf_ref, adr_ref, fx_x = cdf_last[j], adr_close[j], fx[j]
+                cdf_ref, adr_ref, fx_x = cdf_last[j], adr_close[j], fx_mark[j]
             q = pos["q"]
             cdf_x = cdf_ref - q * cdf_cost
             adr_x = adr_ref * (1 + q * cfg.adr_half_spread_bp / 1e4)

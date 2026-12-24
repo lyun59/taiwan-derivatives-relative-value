@@ -46,7 +46,7 @@
       "max_drawdown": -27616.582977599464,
       "max_drawdown_pct": -0.00550700530158151,
       "profit_factor": 0.8490383022497132,
-      "deflated_sharpe": 4.194665648996927e-05,
+      "deflated_sharpe": 4.2210765245366746e-05,
       "n_trials": 96
     },
     "out_of_sample": {
@@ -70,17 +70,17 @@
     "by_mode_across_grid": [
       {
         "mode": "mean_reversion",
-        "is_gross_per_trade": 1221.6451955027492,
+        "is_gross_per_trade": 1237.6283289423968,
         "oos_gross_per_trade": -355.2793865706395,
-        "cost_per_trade": 3142.6640977982624,
+        "cost_per_trade": 3142.7922455779726,
         "share_configs_net_positive_is": 0.0625,
         "share_configs_net_positive_oos": 0.0
       },
       {
         "mode": "momentum",
-        "is_gross_per_trade": -1221.6451955027492,
+        "is_gross_per_trade": -1237.6283289423968,
         "oos_gross_per_trade": 355.2793865706395,
-        "cost_per_trade": 3142.6640977982624,
+        "cost_per_trade": 3142.792245577972,
         "share_configs_net_positive_is": 0.0,
         "share_configs_net_positive_oos": 0.0625
       }
